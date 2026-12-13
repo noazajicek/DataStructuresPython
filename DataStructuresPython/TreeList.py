@@ -44,7 +44,7 @@ class TreeList:
         # is_lazy is True for a lazy tree and False for an eager (not lazy) tree.
         self.is_lazy = is_lazy
         self.root = None
-        self.min_node = None
+        self.min_node = None #for finger tree implementations
 
         
     def length(self) -> int:
@@ -76,7 +76,7 @@ class TreeList:
         if self.root is None:
             return (None, 1)
         else:
-            return self.select(i, self.min_node)
+            return self.select(i, self.root)
             
 
 
@@ -85,7 +85,10 @@ class TreeList:
 
         Use the same conventions as retrieve for missing indices and empty trees.
         """
-        pass
+        if self.root is None:
+            return (None, 1)
+        else:
+            return self.select(i, self.min_node)
 
     def insert(self, i: int, s: str) -> tuple[AVLNode, int, int, int, int]:
         """Insert value s at index i, starting the search at the root.

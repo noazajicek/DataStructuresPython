@@ -44,10 +44,27 @@ class TreeList:
         # is_lazy is True for a lazy tree and False for an eager (not lazy) tree.
         self.is_lazy = is_lazy
         self.root = None
-        
+        self.min_node = None
 
+        
     def length(self) -> int:
-        """Return the number of items."""
+        if self.is_lazy == False:
+            return self.root.size
+        
+        #TODO: Implement the lazy size calculation for a lazy tree.
+        #else:
+            # go to min 
+            # lazy_size_calc(height) - all the way up 
+
+    #def lazy_size_calc(height: int) -> int:
+    def select(self, i: int, node: AVLNode) -> tuple[AVLNode | None, int]:
+        #TODO: Implement the select function to find the node at index i starting from the given node.
+        #needs to be different for lazy and non-lazy trees.
+        """Return (node, search_time) for index i, starting at node.
+
+        For an invalid index, return None as the node and count the path
+        through the virtual gap.
+        """
         pass
 
     def retrieve(self, i: int) -> tuple[AVLNode | None, int]:
@@ -56,7 +73,12 @@ class TreeList:
         For an invalid index, return None as the node and count the path
         through the virtual gap. An empty tree has search_time 1.
         """
-        pass
+        if self.root is None:
+            return (None, 1)
+        else:
+            return self.select(i, self.min_node)
+            
+
 
     def finger_retrieve(self, i: int) -> tuple[AVLNode | None, int]:
         """Return (node, search_time) for index i, starting at the first node.

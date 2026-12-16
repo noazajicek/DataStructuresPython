@@ -45,18 +45,12 @@ class TreeList:
         self.is_lazy = is_lazy
         self.root = None
         self.min_node = None #for finger tree implementations
+        self.length = 0
 
         
     def length(self) -> int:
-        if self.is_lazy == False:
-            return self.root.size
-        
-        #TODO: Implement the lazy size calculation for a lazy tree.
-        #else:
-            # go to min 
-            # lazy_size_calc(height) - all the way up 
-
-    #def lazy_size_calc(height: int) -> int:
+        return self.length
+    
     def select(self, i: int, node: AVLNode) -> tuple[AVLNode | None, int]:
         #TODO: Implement the select function to find the node at index i starting from the given node.
         #needs to be different for lazy and non-lazy trees.
@@ -96,6 +90,7 @@ class TreeList:
         Return (node, search_time, rotations, upwards_traversals, size_updates).
         The node in the result is the newly inserted node.
         """
+        self.length += 1
         pass
 
     def finger_insert(self, i: int, s: str) -> tuple[AVLNode, int, int, int, int]:
@@ -103,10 +98,12 @@ class TreeList:
 
         Return the same five items as insert.
         """
+        self.length += 1
         pass
 
     def delete(self, x: AVLNode):
         """Delete the given node by reference."""
+        self.length -= 1
         pass
 
     def list_to_array(self) -> list[str]:

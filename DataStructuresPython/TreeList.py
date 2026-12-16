@@ -44,8 +44,9 @@ class TreeList:
         # is_lazy is True for a lazy tree and False for an eager (not lazy) tree.
         self.is_lazy = is_lazy
         self.root = None
-        self.min_node = None #for finger tree implementations
+        self.first = None #for finger tree implementations
         self.length = 0
+        self.last = None 
 
         
     def length(self) -> int:
@@ -67,7 +68,37 @@ class TreeList:
         For an invalid index, return None as the node and count the path
         through the virtual gap.
         """
-        pass
+        current_node = self.root
+        search_time = 1
+
+        if i >= self.length:
+            while current_node is not None and current_node is not self.last():
+                current_node = current_node.right
+                search_time += 1
+            return (None, search_time+2)
+
+        if i < 0:
+            while current_node is not None and current_node is not self.first():
+                current_node = current_node.left
+                search_time += 1
+            return (None, search_time+2)
+
+        while current_node is not None and current_node.is_real_node():
+            left_size = current_node.left.size if current_node.left else 0
+            current_index = left_size
+
+            if i == current_index:
+                return (current_node, search_time)
+            elif i < current_index:
+                current_node = current_node.left
+                search_time += 1
+
+            else:
+                current_node = current_node.right
+                i = i - current_index - 1 #current index is left tree size 
+                search_time += 1
+
+        return (current_node, search_time)
 
     def retrieve(self, i: int) -> tuple[AVLNode | None, int]:
         """Return (node, search_time), searching from the root.
@@ -77,7 +108,7 @@ class TreeList:
         """
         #assume that the tree is eager and that the sizes are correct. 
         #always start searching from the root.
-        
+
         if self.root is None:
             return (None, 1)
         else:
@@ -103,6 +134,7 @@ class TreeList:
         """
         #assume that the tree is eager and that the sizes are correct.
         self.length += 1
+        #update first and last ptr
         pass
 
     def finger_insert(self, i: int, s: str) -> tuple[AVLNode, int, int, int, int]:
@@ -111,11 +143,13 @@ class TreeList:
         Return the same five items as insert.
         """
         self.length += 1
+        #update first and last ptr
         pass
 
     def delete(self, x: AVLNode):
         """Delete the given node by reference."""
         self.length -= 1
+        #update first and last ptr
         pass
 
     def list_to_array(self) -> list[str]:
@@ -124,11 +158,11 @@ class TreeList:
 
     def first(self) -> AVLNode | None:
         """Return the first node, or None if empty."""
-        pass
+        return self.first
 
     def last(self) -> AVLNode | None:
         """Return the last node, or None if empty."""
-        pass
+        return self.last
 
     def get_root(self) -> AVLNode | None:
         """return the root of the tree"""

@@ -51,10 +51,18 @@ class TreeList:
     def length(self) -> int:
         return self.length
     
-    def select(self, i: int, node: AVLNode) -> tuple[AVLNode | None, int]:
+    def finger_select(self, i: int) -> tuple[AVLNode | None, int]:
         #TODO: Implement the select function to find the node at index i starting from the given node.
         #needs to be different for lazy and non-lazy trees.
         """Return (node, search_time) for index i, starting at node.
+
+        For an invalid index, return None as the node and count the path
+        through the virtual gap.
+        """
+        pass
+
+    def root_select(self, i: int) -> tuple[AVLNode | None, int]:
+        """Return (node, search_time) for index i, starting at the root.
 
         For an invalid index, return None as the node and count the path
         through the virtual gap.
@@ -67,10 +75,13 @@ class TreeList:
         For an invalid index, return None as the node and count the path
         through the virtual gap. An empty tree has search_time 1.
         """
+        #assume that the tree is eager and that the sizes are correct. 
+        #always start searching from the root.
+        
         if self.root is None:
             return (None, 1)
         else:
-            return self.select(i, self.root)
+            return self.root_select(i)
             
 
 
@@ -82,7 +93,7 @@ class TreeList:
         if self.root is None:
             return (None, 1)
         else:
-            return self.select(i, self.min_node)
+            return self.finger_select(i)
 
     def insert(self, i: int, s: str) -> tuple[AVLNode, int, int, int, int]:
         """Insert value s at index i, starting the search at the root.
@@ -90,6 +101,7 @@ class TreeList:
         Return (node, search_time, rotations, upwards_traversals, size_updates).
         The node in the result is the newly inserted node.
         """
+        #assume that the tree is eager and that the sizes are correct.
         self.length += 1
         pass
 
